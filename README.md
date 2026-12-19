@@ -1,6 +1,6 @@
 # MARIZÉ WEBSHOP
 
-This e-commerce shop has been developed using NextJS, TypeScript and Sanity.io. Orders are saved in PostgreSQL.
+An online shop built with Next.js, TypeScript, Sanity and PostgreSQL.
 
 ## LIVE PREVIEW
 
@@ -22,7 +22,7 @@ NEXT_PUBLIC_API_ID=
 NEXT_PUBLIC_API_DATASET=production
 SANITY_API_TOKEN=
 
-# PostgreSQL, for saving orders
+# PostgreSQL
 PGSQL_HOST=
 PGSQL_PORT=5432
 PGSQL_DATABASE=
@@ -40,8 +40,6 @@ npm run dev
 
 The shop is at <http://localhost:3000>.
 
-Orders go into a table called `staging` in development and `production` otherwise, with the columns `id`, `firstname`, `lastname`, `phonenumber`, `email`, `cart` and `user_id`.
-
 ### Content Studio
 
 ```bash
@@ -50,7 +48,7 @@ yarn install
 yarn dev
 ```
 
-The Studio is at <http://localhost:3333>. Its project ID is set in `sanity.config.js` and `sanity.cli.js`.
+The Studio is at <http://localhost:3333>.
 
 ## BUILD
 
