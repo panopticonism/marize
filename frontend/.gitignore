@@ -25,6 +25,5 @@ yarn-error.log*
 *.env
 .env
 
-.nextsendgrid.env
 .next
 .next/*
