@@ -13,15 +13,13 @@ export default async function handler(
   req: NextApiRequest,
   res: NextApiResponse
 ) {
-  switch (req.method) {
-    case "GET": {
-      return getUser(req, res);
-    }
-
-    case "POST": {
-      return addUser(req, res);
-    }
+  // Orders hold personal data, so this public route only ever saves them.
+  if (req.method !== "POST") {
+    res.setHeader("Allow", "POST");
+    return res.status(405).json({ message: "Method not allowed", success: false });
   }
+
+  return addUser(req, res);
 }
 
 async function addUser(req: NextApiRequest, res: NextApiResponse) {
@@ -47,20 +45,6 @@ async function addUser(req: NextApiRequest, res: NextApiResponse) {
     });
   } catch (error) {
     return res.status(400).json({
-      message: new Error(error).message,
-      success: false,
-    });
-  }
-}
-
-async function getUser(req: NextApiRequest, res: NextApiResponse) {
-  const table =
-    process.env.NODE_ENV === "development" ? "staging" : "production";
-  try {
-    const response = await pool.query(`SELECT * from ${table}`);
-    return res.status(200).json(response);
-  } catch (error) {
-    return res.json({
       message: new Error(error).message,
       success: false,
     });

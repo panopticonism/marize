@@ -65,13 +65,7 @@ function CheckoutWrapper() {
       body: JSON.stringify(userStructure),
     });
 
-    // const emailResponse = await fetch("/api/email", {
-    //   method: "POST",
-    //   body: JSON.stringify(userStructure),
-    // });
-
     const userData = await baseResponse.json();
-    // const emailData = await emailResponse.json();
 
     if (userData.success) {
       dispatchCart({
