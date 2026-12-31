@@ -23,8 +23,5 @@
     "react-dom": "^18.2.0",
     "sanity": "^4.2.0",
     "styled-components": "^6.1.19"
-  },
-  "devDependencies": {
-    "@sanity/cli": "^2.23.3"
   }
 }
